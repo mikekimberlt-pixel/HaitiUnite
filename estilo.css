@@ -342,6 +342,16 @@ p, h1, h2, h3, div, section{
     overflow-wrap: break-word;
 }
 
+/* Ocultar el banner superior de Google Translate */
+.goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd {
+    display: none !important;
+}
+
+body {
+    top: 0px !important;
+}
+
 /* Vista para celulares (pasa a 2 columnas para que no queden minúsculas) */
 @media (max-width: 768px) {
    .foto2 {
