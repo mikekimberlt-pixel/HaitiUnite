@@ -147,6 +147,18 @@
         <script src="script.js"></script>
 
    <script type="text/javascript">
+    function setCookie(name, value) {
+    document.cookie = name + "=" + value + "; path=/; domain=" + window.location.hostname;
+    document.cookie = name + "=" + value + "; path=/";
+  }
+
+  // Detecta el idioma del celular o navegador (ej. 'es', 'fr', 'pt')
+  var userLang = (navigator.language || navigator.userLanguage || 'en').split('-')[0];
+
+  // Si el idioma del celular no es inglés, configura la traducción automática
+  if (userLang !== 'en') {
+    setCookie('googtrans', '/en/' + userLang);
+  }
 function googleTranslateElementInit() {
   new google.translate.TranslateElement({
     pageLanguage: 'en',
@@ -154,6 +166,12 @@ function googleTranslateElementInit() {
     layout: google.translate.TranslateElement.InlineLayout.SIMPLE
   }, 'google_translate_element');
 }
+// Si el usuario vuelve atrás desde una foto, recarga para que Google Translate vuelva a actuar
+  window.addEventListener('pageshow', function(event) {
+    if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+      window.location.reload();
+    }
+  });
 </script>
 <script type="text/javascript" src="https://google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
