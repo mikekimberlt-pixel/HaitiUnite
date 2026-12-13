@@ -315,14 +315,32 @@ header{
    display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    gap: 0px;
     width: 100%;
     margin: 20px 0;
-    padding: 0 15px;    
+    padding: 20px 15px;    
 }
 .texto10 img{
     max-width: 100%;
     height: auto;
+    margin-bottom: -30px;
+    margin-top: -40px;
+}
+.texto10 h2, h3{
+   text-align: center; 
+   height: auto;
+   line-height: 1.1;
+}
+
+.texto11{
+   display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    margin: 0px 0;
+    padding: 0px 15px;    
+};
 }
 
 footer{
